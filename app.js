@@ -1,0 +1,17 @@
+import bodyParser from "body-parser";
+import express from "express";
+import errorHandler from "./middlewares/erroHandler.middleware.js";
+import userRouter from "./routes/user.route.js";
+import projectRouter from "./routes/project.route.js";
+import expenseRouter from "./routes/expense.routes.js";
+const app = express();
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.static("./views"));
+app.set("views", "./views");
+app.set("view engine", "ejs");
+app.use("/api/v1/users", userRouter);
+app.use("/api/v1/projects", projectRouter);
+app.use("/api/v1/expenses", expenseRouter);
+app.use(errorHandler);
+export default app;
